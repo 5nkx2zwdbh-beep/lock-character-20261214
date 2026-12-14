@@ -42,6 +42,12 @@ def validate(line):
     for step in ("1)", "2)", "3)", "4)", "5)", "6)"):
         if step not in line:
             raise ValueError(f"step {step} missing")
+    # Identity anchors must be checkable defaults, not advice:
+    # teal bob, mustard hoodie, red sneakers, seed 42, LoRA 0.8.
+    for anchor in ("teal bob", "mustard hoodie", "red sneakers",
+                   "0.8", "1080x1920", "-18db"):
+        assert anchor in lowered, f"anchor {anchor} drifted"
+    assert len(line) <= 1000, "the cap is the contest rule"
     return line
 
 
